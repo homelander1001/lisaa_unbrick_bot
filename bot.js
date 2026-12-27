@@ -155,19 +155,29 @@ async function handleUpdate(update) {
     const lowerText = rawText.toLowerCase();
 
     const firstWord = lowerText.split(/\s+/)[0];
-    const baseCmd = firstWord.split("@")[0];
+    const cmdParts = firstWord.split("@");
+    const baseCmd = cmdParts[0];
+    const cmdTarget = cmdParts[1] || "";
 
     const target = BOT_USERNAME.replace(/^@/, "").trim().toLowerCase();
+
+    // Ignore commands explicitly aimed at another bot (e.g. /start@OtherBot)
+    if (cmdTarget && target && cmdTarget !== target) {
+      return;
+    }
+
     const mentioned = isBotMentioned(msg, lowerText);
     const repliedToBot =
       msg.reply_to_message?.from?.is_bot === true &&
       msg.reply_to_message?.from?.username?.toLowerCase() === target;
 
-    if (baseCmd === "/start") {
+    const isTargeted = chatType === "private" || cmdTarget === target;
+
+    if (baseCmd === "/start" && isTargeted) {
       await sendGuide("sendMessage", { chat_id: chatId }, "menu_start");
-    } else if (baseCmd === "/flashtool") {
+    } else if (baseCmd === "/flashtool" && isTargeted) {
       await sendGuide("sendMessage", { chat_id: chatId }, "yes_bootloader");
-    } else if (baseCmd === "/penumbra") {
+    } else if (baseCmd === "/penumbra" && isTargeted) {
       await sendGuide("sendMessage", { chat_id: chatId }, "no_bootloader");
     } else if (chatType === "private" || mentioned || repliedToBot) {
       const repliedText =
