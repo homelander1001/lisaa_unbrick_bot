@@ -3,7 +3,7 @@ const PENUMBRA_URL   = "https://github.com/almightygodthor/penumbra/releases";
 const FIRMWARE_URL   = "https://archive.org/download/firmware.-7z_202612/FIRMWARE.7z";
 
 // REPLACE WITH YOUR EXACT BOT USERNAME (without @)
-const BOT_USERNAME   = "Neo3UnbrickBot";
+const BOT_USERNAME   = "lisaa_unbrick_bot";
 
 const TOKEN = process.env.BOT_TOKEN;
 const API   = `https://api.telegram.org/bot${TOKEN}`;
